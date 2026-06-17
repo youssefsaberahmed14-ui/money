@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#10B981" />
+  <title>CashFlow</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="app-container">
+    <main class="app-content container" id="app-content">
+      <div class="page page-enter page-enter-active" id="dashboard-page">
+        <section class="card bg-card p-lg mt-lg">
+          <div class="flex-between">
+            <div>
+              <p class="text-sm text-secondary">الرصيد الحالي</p>
+              <h1 class="text-3xl font-bold" id="balance-value">EGP 0.00</h1>
+            </div>
+            <div class="text-right">
+              <p class="text-sm text-secondary">البداية</p>
+              <p class="text-base text-accent">سجل أول معاملة</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="card bg-card p-lg mt-lg">
+          <div class="flex-between mb-md">
+            <div>
+              <h2 class="font-semibold">المعاملات الأخيرة</h2>
+              <p class="text-xs text-secondary">عرض سريع للتدفقات</p>
+            </div>
+            <button type="button" id="add-txn-btn" class="header-btn" aria-label="add transaction">＋</button>
+          </div>
+          <div id="txn-list" class="flex-col gap-md"></div>
+        </section>
+      </div>
+
+      <div class="page page-hidden" id="transactions-page">
+        <section class="card bg-card p-lg mt-lg">
+          <div class="flex-between mb-md">
+            <div>
+              <h2 class="font-semibold">سجل المعاملات</h2>
+              <p class="text-xs text-secondary">كل المعاملات المسجلة</p>
+            </div>
+            <button type="button" id="add-txn-btn-2" class="header-btn" aria-label="add transaction">＋</button>
+          </div>
+          <div id="all-txn-list" class="flex-col gap-md"></div>
+        </section>
+      </div>
+
+      <div class="page page-hidden" id="accounts-page">
+        <section class="card bg-card p-lg mt-lg">
+          <div class="flex-between mb-md">
+            <div>
+              <h2 class="font-semibold">الحسابات</h2>
+              <p class="text-xs text-secondary">رصيد وحالة الحسابات</p>
+            </div>
+          </div>
+          <div id="accounts-list" class="flex-col gap-md"></div>
+        </section>
+      </div>
+
+      <div class="page page-hidden" id="goals-page">
+        <section class="card bg-card p-lg mt-lg">
+          <div class="flex-between mb-md">
+            <div>
+              <h2 class="font-semibold">الأهداف</h2>
+              <p class="text-xs text-secondary">أهدافك المالية قيد الإعداد</p>
+            </div>
+          </div>
+          <p class="text-sm text-secondary mt-sm">يمكنك إضافة أهداف مستقبلية في النسخة القادمة.</p>
+        </section>
+      </div>
+
+      <div class="page page-hidden" id="settings-page">
+        <section class="card bg-card p-lg mt-lg">
+          <div class="flex-between mb-md">
+            <div>
+              <h2 class="font-semibold">الإعدادات</h2>
+              <p class="text-xs text-secondary">تخصيص التطبيق</p>
+            </div>
+          </div>
+          <p class="text-sm text-secondary mt-sm">إعدادات الخصوصية والقفل متاحة هنا قريبًا.</p>
+        </section>
+      </div>
+
+      <div class="page page-hidden" id="add-txn-page">
+        <section class="card bg-card p-lg mt-lg">
+          <div class="flex-between mb-md">
+            <div>
+              <h2 class="font-semibold">إضافة معاملة جديدة</h2>
+              <p class="text-xs text-secondary">سجل إيراد أو مصروف جديد</p>
+            </div>
+            <button type="button" id="cancel-add-btn" class="header-btn" aria-label="cancel add">✕</button>
+          </div>
+          <form id="txn-form" class="flex-col gap-md">
+            <div class="flex-between gap-md">
+              <label class="flex-grow">
+                <span class="text-sm text-secondary">النوع</span>
+                <select id="txn-type" class="w-full p-md mt-xs bg-tertiary border border-border-subtle rounded-xl text-primary">
+                  <option value="expense">مصاريف</option>
+                  <option value="income">إيراد</option>
+                </select>
+              </label>
+              <label class="flex-grow">
+                <span class="text-sm text-secondary">المبلغ</span>
+                <input id="txn-amount" type="number" step="0.01" min="0" required class="w-full p-md mt-xs bg-tertiary border border-border-subtle rounded-xl text-primary" placeholder="0.00" />
+              </label>
+            </div>
+            <label>
+              <span class="text-sm text-secondary">الوصف</span>
+              <input id="txn-desc" type="text" class="w-full p-md mt-xs bg-tertiary border border-border-subtle rounded-xl text-primary" placeholder="الوصف أو المكان" />
+            </label>
+            <button type="submit" class="header-btn" style="width:100%; justify-content:center; background:var(--accent-primary); color:#fff;">حفظ المعاملة</button>
+          </form>
+        </section>
+      </div>
+    </main>
+
+    <nav class="bottom-nav" role="navigation" aria-label="bottom navigation">
+      <div class="nav-item active" data-route="#dashboard">
+        <span class="nav-icon">🏠</span>
+        <span class="nav-label">الرئيسية</span>
+      </div>
+      <div class="nav-item" data-route="#transactions">
+        <span class="nav-icon">💳</span>
+        <span class="nav-label">المعاملات</span>
+      </div>
+      <div class="nav-item" data-route="#accounts">
+        <span class="nav-icon">🏦</span>
+        <span class="nav-label">الحسابات</span>
+      </div>
+      <div class="nav-item" data-route="#goals">
+        <span class="nav-icon">🎯</span>
+        <span class="nav-label">الأهداف</span>
+      </div>
+      <div class="nav-item" data-route="#settings">
+        <span class="nav-icon">⚙️</span>
+        <span class="nav-label">الإعدادات</span>
+      </div>
+    </nav>
+  </div>
+
+
+  <script type="module">
+    import { initDB, addTransaction, getTransactions, addAccount, getAccounts, updateAccount } from './js/db.js';
+    import { showToast } from './js/services/notifications.js';
+
+    const content = document.getElementById('app-content');
+    const balanceValue = document.getElementById('balance-value');
+    const txnList = document.getElementById('txn-list');
+    const allTxnList = document.getElementById('all-txn-list');
+    const addTxnBtn = document.getElementById('add-txn-btn');
+    const addTxnBtn2 = document.getElementById('add-txn-btn-2');
+    const addTxnPage = document.getElementById('add-txn-page');
+    const cancelAddBtn = document.getElementById('cancel-add-btn');
+    const txnForm = document.getElementById('txn-form');
+    const txnType = document.getElementById('txn-type');
+    const txnAmount = document.getElementById('txn-amount');
+    const txnDesc = document.getElementById('txn-desc');
+    const dashboardPage = document.getElementById('dashboard-page');
+    const transactionsPage = document.getElementById('transactions-page');
+    const accountsPage = document.getElementById('accounts-page');
+    const goalsPage = document.getElementById('goals-page');
+    const settingsPage = document.getElementById('settings-page');
+    const navItems = Array.from(document.querySelectorAll('.nav-item'));
+
+    function formatCurrencyValue(amount) {
+      return new Intl.NumberFormat('ar-EG', {
+        style: 'currency',
+        currency: 'EGP',
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2,
+      }).format(amount);
+    }
+
+    async function renderDashboard() {
+      const transactions = await getTransactions({ limit: 5, sort: 'desc' });
+      const accounts = await getAccounts();
+      const balance = accounts.reduce((sum, account) => sum + (account.balance || 0), 0);
+      balanceValue.textContent = formatCurrencyValue(balance);
+
+      txnList.innerHTML = '';
+      if (!transactions.length) {
+        txnList.innerHTML = '<p class="text-sm text-secondary">لا توجد معاملات بعد. اضغط + لإضافة معاملة.</p>';
+        return;
+      }
+
+      transactions.forEach(txn => {
+        const item = document.createElement('div');
+        item.className = 'card bg-card p-md mt-sm';
+        item.innerHTML = `
+          <div class="flex-between items-center">
+            <div>
+              <p class="font-medium">${txn.description || 'معاملة'}</p>
+              <p class="text-xs text-secondary">${new Date(txn.date).toLocaleDateString('ar-EG')}</p>
+            </div>
+            <p class="font-semibold ${txn.type === 'income' ? 'text-income' : 'text-expense'}">
+              ${txn.type === 'income' ? '+' : '-'}${formatCurrencyValue(txn.amount)}
+            </p>
+          </div>
+        `;
+        txnList.appendChild(item);
+      });
+    }
+
+    async function renderTransactionsPage() {
+      const transactions = await getTransactions({ sort: 'desc' });
+      allTxnList.innerHTML = '';
+
+      if (!transactions.length) {
+        allTxnList.innerHTML = '<p class="text-sm text-secondary">لا توجد معاملات مسجلة بعد.</p>';
+        return;
+      }
+
+      transactions.forEach(txn => {
+        const item = document.createElement('div');
+        item.className = 'card bg-card p-md mt-sm';
+        item.innerHTML = `
+          <div class="flex-between items-center">
+            <div>
+              <p class="font-medium">${txn.description || 'معاملة'}</p>
+              <p class="text-xs text-secondary">${new Date(txn.date).toLocaleDateString('ar-EG')}</p>
+            </div>
+            <p class="font-semibold ${txn.type === 'income' ? 'text-income' : 'text-expense'}">
+              ${txn.type === 'income' ? '+' : '-'}${formatCurrencyValue(txn.amount)}
+            </p>
+          </div>
+        `;
+        allTxnList.appendChild(item);
+      });
+    }
+
+    async function renderAccountsPage() {
+      const accounts = await getAccounts();
+      const accountsList = document.getElementById('accounts-list');
+      accountsList.innerHTML = '';
+
+      if (!accounts.length) {
+        accountsList.innerHTML = '<p class="text-sm text-secondary">لا يوجد حسابات مسجلة حتى الآن.</p>';
+        return;
+      }
+
+      accounts.forEach(account => {
+        const item = document.createElement('div');
+        item.className = 'card bg-card p-md mt-sm';
+        item.innerHTML = `
+          <div class="flex-between items-center">
+            <div>
+              <p class="font-medium">${account.name}</p>
+              <p class="text-xs text-secondary">${account.currency}</p>
+            </div>
+            <p class="font-semibold">${formatCurrencyValue(account.balance)}</p>
+          </div>
+        `;
+        accountsList.appendChild(item);
+      });
+    }
+
+    async function createInitialData() {
+      const accounts = await getAccounts();
+      if (!accounts.length) {
+        await addAccount({ id: 'main', name: 'الميزانية الرئيسية', balance: 0, currency: 'EGP' });
+      }
+    }
+
+    function openAddPage() {
+      showPage('add-txn');
+      txnAmount.value = '';
+      txnDesc.value = '';
+      txnType.value = 'expense';
+    }
+
+    function showPage(pageId) {
+      dashboardPage.classList.toggle('page-hidden', pageId !== 'dashboard');
+      transactionsPage.classList.toggle('page-hidden', pageId !== 'transactions');
+      accountsPage.classList.toggle('page-hidden', pageId !== 'accounts');
+      goalsPage.classList.toggle('page-hidden', pageId !== 'goals');
+      settingsPage.classList.toggle('page-hidden', pageId !== 'settings');
+      addTxnPage.classList.toggle('page-hidden', pageId !== 'add-txn');
+
+      if (pageId === 'transactions') {
+        renderTransactionsPage();
+      }
+
+      if (pageId === 'accounts') {
+        renderAccountsPage();
+      }
+
+      navItems.forEach(item => {
+        item.classList.toggle('active', item.dataset.route === `#${pageId}`);
+      });
+    }
+
+    txnForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const amount = parseFloat(txnAmount.value);
+      const type = txnType.value;
+      const description = txnDesc.value.trim();
+
+      if (!amount || amount <= 0) {
+        showToast('أدخل مبلغًا صالحًا', 'warning');
+        return;
+      }
+
+      const accounts = await getAccounts();
+      const mainAccount = accounts[0];
+      if (!mainAccount) {
+        showToast('لا يوجد حساب لحفظ المعاملة', 'error');
+        return;
+      }
+
+      await addTransaction({
+        amount,
+        type,
+        description,
+        accountId: mainAccount.id,
+        date: new Date().toISOString(),
+      });
+
+      const updatedBalance = mainAccount.balance + (type === 'income' ? amount : -amount);
+      await updateAccount(mainAccount.id, { balance: updatedBalance });
+
+      showToast('تم حفظ المعاملة', 'success');
+      await renderDashboard();
+      showPage('transactions');
+    });
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      await initDB();
+      await createInitialData();
+      addTxnBtn?.addEventListener('click', openAddPage);
+      addTxnBtn2?.addEventListener('click', openAddPage);
+      cancelAddBtn?.addEventListener('click', () => showPage('transactions'));
+      navItems.forEach(item => {
+        item.addEventListener('click', () => {
+          const route = item.dataset.route.replace('#', '');
+          showPage(route);
+        });
+      });
+      await renderDashboard();
+      showPage('dashboard');
+    });
+  </script>
+</body>
+</html>
